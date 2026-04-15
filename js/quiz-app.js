@@ -707,7 +707,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (dimensionExplanationsObj && dimensionExplanationsObj[dimension] && dimensionExplanationsObj[dimension].levels) {
             const levels = dimensionExplanationsObj[dimension].levels;
             for (const level of levels) {
-                if (standardizedScore >= level.range[0] && standardizedScore <= level.range[1]) {
+                if (standardizedScore >= level.range[0]) {
                     return level.text;
                 }
             }
@@ -724,7 +724,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function getFinalScoreExplanation(score) {
         // 查找对应分数段的解释
         for (const explanation of finalScoreExplanations) {
-            if (score >= explanation.range[0] && score <= explanation.range[1]) {
+            if (score >= explanation.range[0]) {
                 return {
                     decision: explanation.decision[currentLang],
                     text: explanation.text[currentLang]
@@ -801,27 +801,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         let explanationText = '';
         
-        // 对D3维度在低分区间进行特殊处理
-        if (dimension === 'D3' && standardizedScore < 30) {
-            // 直接从dimensionExplanations中获取文本
-            const dimensionExplanationsObj = currentLang === 'zh' ? dimensionExplanations : dimensionExplanationsEN;
-            if (dimensionExplanationsObj && 
-                dimensionExplanationsObj.D3 && 
-                dimensionExplanationsObj.D3.levels) {
-                // 获取D3维度[0, 29]区间的解释
-                const lowestLevel = dimensionExplanationsObj.D3.levels.find(level => 
-                    level.range[0] === 0 && level.range[1] === 29);
-                if (lowestLevel && lowestLevel.text) {
-                    explanationText = lowestLevel.text;
-                    console.log('为D3低分区间找到了直接文本:', explanationText);
-                }
-            }
-        }
-        
-        // 如果没有通过特殊处理获取到文本，则使用常规方法
-        if (!explanationText) {
-            explanationText = getDimensionExplanation(dimension, score);
-        }
+        explanationText = getDimensionExplanation(dimension, score);
         
         // 记录日志，帮助调试
         console.log(`维度 ${dimension}，分数 ${score}，标准化分数 ${standardizedScore}，解释文本:`, explanationText);
