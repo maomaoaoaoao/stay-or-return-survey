@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (actionsContainer) {
             // 清空现有内容
             actionsContainer.innerHTML = `
-                <a href="index.html" class="results-report-link">
+                <a href="${currentLang === 'en' ? 'en.html' : 'index.html'}" class="results-report-link">
                     <span class="btn-text-zh">返回首页</span>
                     <span class="btn-text-en">Back to Home</span> →
                 </a>
