@@ -37,7 +37,7 @@ function updatePageLanguage() {
             'Stay or Return | Overseas Decision Test';
     } else {
         document.title = currentLang === 'zh' ? 
-            '留 or 回｜海外发展探索测试' : 
+            '留学生毕业后留下还是回国？30 题免费测评｜留 or 回' : 
             'Stay or Go｜An Exploratory Assessment of Overseas Adaptability';
     }
     

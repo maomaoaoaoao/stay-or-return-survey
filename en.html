@@ -16,46 +16,110 @@
     <meta property="og:locale" content="en_US">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/home.css">
-    <!-- 测评页和报告页会读取这个语言设置 -->
     <script>try { localStorage.setItem('quizLanguage', 'en'); } catch (e) {}</script>
 </head>
-<body>
-    <main class="coverpage home">
-        <a class="language-switch" href="index.html" hreflang="zh-CN" lang="zh-CN">
-            <i class="ri-translate-2-line icon" aria-hidden="true"></i>
-            <span>中文</span>
+<body class="lang-en">
+    <div class="coverpage">
+        <!-- 语言切换按钮 -->
+        <a class="language-switch" id="coverpage-lang-btn" style="text-decoration:none" href="index.html" onclick="try { localStorage.setItem('quizLanguage', 'zh'); } catch (e) {}">
+            <i class="ri-translate-2-line icon"></i>
+            <span style="display:inline-block">中文</span>
         </a>
 
-        <header>
-            <p class="home-brand">Stay or Return｜Overseas Decision Test</p>
-            <h1 class="coverpage-title">Stay abroad or return home after graduation?</h1>
-            <p class="home-lead">Answer 30 questions to see which way you lean right now, and what is shaping your decision. Free, with no sign-up.</p>
-        </header>
+        <!-- 标题 -->
+        <h1 class="coverpage-title">
+            <span style="display:inline-block">Stay or Return｜Overseas Decision Test</span>
+        </h1>
 
-        <a href="survey.html" class="start-btn" id="start-btn">Start the Test <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-
-        <div class="home-details">
-            <section>
-                <h2>Who it is for</h2>
-                <p>International students deciding what to do after graduation, and anyone thinking about building a life abroad.</p>
-            </section>
-            <section>
-                <h2>What it covers</h2>
-                <ul><li>Practical opportunities: jobs, income, and prospects</li><li>Adaptability: solving problems in unfamiliar settings</li><li>Belonging: whether you feel accepted abroad</li><li>Family and growth: how family expectations fit your path</li><li>Motivation and goals: how clear your plans are</li></ul>
-            </section>
-            <section>
-                <h2>What you will get</h2>
-                <p>An overall tendency, a five-dimension radar chart, and a written explanation for each area. There are no right answers, and the test will not make the decision for you.</p>
-            </section>
+        <!-- 模型描述 -->
+        <div class="model-description">
+            <span style="display:inline-block">
+                The "A5 Model" was developed by 
+                <a href="https://github.com/maomaoaoaoao" class="model-author" target="_blank">
+                    maomaoaoaoao <i class="ri-github-fill"></i>
+                </a>, 
+                based on Social Cognitive Career Theory (Lent, 1994, 2006), Push-Pull Migration Theory (Mazzarol, 2002), and Cross-Cultural Adaptation Theory (Berry, 1997).
+            </span>
         </div>
 
-        <div class="home-theory">
-            <p>Independently designed by <a href="https://github.com/maomaoaoaoao" class="model-author" target="_blank" rel="noopener">maomaoaoaoao</a>, drawing on Social Cognitive Career Theory (Lent, 1994, 2006), the push–pull model (Mazzarol, 2002), and cross-cultural adaptation research (Berry, 1997).</p>
-            <a href="report.html" class="report-link">Read about the theory and scoring <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        <!-- Report链接 -->
+        <div class="report-link-container">
+            <a href="report.html" class="report-link" style="display:inline-block">
+                Want to know more? Read the full report <i class="ri-arrow-right-line"></i>
+            </a>
         </div>
 
-        <p class="disclaimer">Your responses may be anonymously collected for research purposes. This assessment is not intended to be used for any medical diagnosis or behavioral prescription.</p>
-    </main>
+        <!-- 测试描述 -->
+        <div class="test-description small-text">
+            <span style="display:inline-block">
+                This 30-question test measures your overseas adaptability across five dimensions: practical alignment, self-regulation, psychological belonging, family factors, and goal motivation. Your responses may be anonymously collected for research purposes.
+            </span>
+        </div>
+
+        <!-- 开始按钮 -->
+        <a href="survey.html" class="start-btn" id="start-btn">
+            <span style="display:inline-block">Start the Test <i class="ri-arrow-right-line"></i></span>
+        </a>
+
+        <!-- 免责声明 -->
+        <div class="disclaimer">
+            <span style="display:inline-block">This assessment is not intended to be used for any medical diagnosis or behavioral prescription.</span>
+        </div>
+    </div>
+
+    <style>
+    .report-link-container {
+        margin-top: 1.5rem;
+        text-align: center;
+    }
+
+    .small-text {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        opacity: 0.85;
+    }
+
+    .model-description {
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 85%;
+        margin: 0 auto;
+        color: var(--dark-gray);
+    }
+
+    .model-author {
+        font-weight: 600;
+        color: var(--primary-dark);
+        text-decoration: none;
+    }
+
+    .report-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-md);
+        background: var(--primary-light);
+        transition: all 0.3s ease;
+    }
+
+    .report-link:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    .language-switch {
+        background-color: var(--primary);
+        color: white;
+        opacity: 1;
+    }
+
+    .language-switch:hover {
+        background-color: var(--primary-dark);
+    }
+    </style>
 </body>
-</html>
+</html> 
